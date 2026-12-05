@@ -534,6 +534,7 @@
     >✕</button>
 
     <img
+      id="manualImage"
       src="./A5_홈화면추가_매장등록_1.png"
       alt="사용설명서"
       style="
@@ -542,12 +543,158 @@
         max-height:92vh;
         width:auto;
         height:auto;
+        touch-action:none;
       "
     >
 
   </div>
 
 </div>
+
+
+<script>
+(() => {
+  const img = document.getElementById("manualImage");
+  const modal = document.getElementById("manualModal");
+
+  if (!img || !modal) return;
+
+  let scale = 1;
+  let offsetX = 0;
+  let offsetY = 0;
+
+  let startDistance = 0;
+  let startScale = 1;
+
+  let dragging = false;
+  let mouseStartX = 0;
+  let mouseStartY = 0;
+  let startOffsetX = 0;
+  let startOffsetY = 0;
+
+  function distance(touches) {
+    const dx = touches[0].clientX - touches[1].clientX;
+    const dy = touches[0].clientY - touches[1].clientY;
+    return Math.sqrt(dx * dx + dy * dy);
+  }
+
+  function applyTransform() {
+    img.style.transform =
+      `translate(${offsetX}px, ${offsetY}px) scale(${scale})`;
+    img.style.transformOrigin = "center center";
+  }
+
+  function resetZoom() {
+    scale = 1;
+    offsetX = 0;
+    offsetY = 0;
+    applyTransform();
+  }
+
+  // 모바일 두 손가락 확대/축소
+  img.addEventListener("touchstart", (e) => {
+    if (e.touches.length === 2) {
+      e.preventDefault();
+      startDistance = distance(e.touches);
+      startScale = scale;
+    }
+  }, { passive: false });
+
+  img.addEventListener("touchmove", (e) => {
+    if (e.touches.length === 2 && startDistance > 0) {
+      e.preventDefault();
+
+      scale = Math.min(
+        4,
+        Math.max(1, startScale * distance(e.touches) / startDistance)
+      );
+
+      if (scale === 1) {
+        offsetX = 0;
+        offsetY = 0;
+      }
+
+      applyTransform();
+    }
+  }, { passive: false });
+
+  // PC 마우스 휠 확대/축소
+  img.addEventListener("wheel", (e) => {
+    e.preventDefault();
+
+    scale = Math.min(
+      4,
+      Math.max(1, scale + (e.deltaY < 0 ? 0.15 : -0.15))
+    );
+
+    if (scale === 1) {
+      offsetX = 0;
+      offsetY = 0;
+    }
+
+    applyTransform();
+  }, { passive: false });
+
+  // PC 더블클릭 확대/원래 크기
+  img.addEventListener("dblclick", (e) => {
+    e.preventDefault();
+
+    if (scale > 1) {
+      resetZoom();
+    } else {
+      scale = 2.5;
+      applyTransform();
+    }
+  });
+
+  // PC 확대된 이미지 마우스로 끌기
+  img.addEventListener("mousedown", (e) => {
+    if (scale <= 1) return;
+
+    dragging = true;
+    mouseStartX = e.clientX;
+    mouseStartY = e.clientY;
+    startOffsetX = offsetX;
+    startOffsetY = offsetY;
+
+    img.style.cursor = "grabbing";
+    e.preventDefault();
+  });
+
+  window.addEventListener("mousemove", (e) => {
+    if (!dragging) return;
+
+    offsetX = startOffsetX + e.clientX - mouseStartX;
+    offsetY = startOffsetY + e.clientY - mouseStartY;
+
+    applyTransform();
+  });
+
+  window.addEventListener("mouseup", () => {
+    dragging = false;
+    img.style.cursor = scale > 1 ? "grab" : "default";
+  });
+
+  // 확대된 상태에서 이미지 커서 표시
+  img.style.cursor = "grab";
+
+  // 모달 바깥을 클릭하면 초기화
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) {
+      resetZoom();
+    }
+  });
+
+  // 닫기 버튼을 누르면 확대 상태 초기화
+  const closeButton = modal.querySelector("button");
+  if (closeButton) {
+    closeButton.addEventListener("click", resetZoom);
+  }
+})();
+</script>
+
+
+
 <!-- =========================
      매장 등록 안내 팝업
 ========================= -->

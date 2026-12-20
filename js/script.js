@@ -476,7 +476,7 @@ function renderMarkers(
 
       const status = store.status || "pending";
 const categoryIcons = {
-  "카페": "🧋",
+  "카페": "🍹",
   "한식": "🍱🍚",
   "중식": "🍜",
   "양식": "🥩",

@@ -463,16 +463,45 @@ function renderMarkers(
       ) {
         return;
       }
-      const status =
-        store.status ||
-        "pending";
-      const emoji =
-        status ===
-        "active"
-          ? "💖"
-          : "💛";  // 🩷 ❤️ 🧡 💛 💚 💙 💜 🤎 🖤 🤍 🩵 🩶🎉 🎊 🎁 🎈 🪅 🥳 🎂 🍰 🧁 🎇 🎆
 
-      //💰 💵 💴 💶 💷 💸 💳 🤑 🪙 🏆 🏅 🎖️ 🎯 🎮 🕹️ 🎲 🧩 🎰 🔔 📣 📢 🪄 🔥 ⚡ 💥 🚀 🌈 🍀 🧲 🎀 🎗️ 🛍️ 🛒
+    // 여기서 부터 5줄 주석을 풀면 예전의 것으로 나타남.
+
+      // const status = store.status || "pending";
+      // const emoji =
+      //    status === "active"
+      //  ? "💖"
+      //  : "💛";
+
+
+
+      const status = store.status || "pending";
+const categoryIcons = {
+  "카페": "🧋",
+  "한식": "🍱🍚",
+  "중식": "🍜",
+  "양식": "🥩",
+  "일식": "🐟",
+  "간식": "🍬",
+  "치킨": "🍗",
+  "피자": "🍕",
+  "햄버거": "🍔",
+  "제과": "🥐",
+  "미용": "✂️",
+  "노래연습장": "🎤",
+  "주점": "🍺",
+  "숙박": "🏨",
+  "치과": "🦷",
+  "기타매장": "🏪"
+};
+
+const emoji =
+  status === "active"
+    ? (categoryIcons[store.category] || "🏪")
+    : "💛";
+          
+          // 🩷 ❤️ 🧡 💛 💚 💙 💜 🤎 🖤 🤍 🩵 🩶🎉 🎊 🎁 🎈 🪅 🥳 🎂 🍰 🧁 🎇 🎆
+
+      //💰 🍗 🍴 🍕 🍔 🍞 🛌  💵 💈 🏥 🩺 🦷 ☕ 🥐  💴 💶 💷 💸 💳 🤑 🪙 🏆 🏅 🎖️ 🎯 🎮 🕹️ 🎲 🧩 🎰 🔔 📣 📢 🪄 🔥 ⚡ 💥 🚀 🌈 🍀 🧲 🎀 🎗️ 🛍️ 🛒
       // 👉 👈 👆 👇 👇 🫵 🖱️ 👆🏻  💕 💖 💗 💓 💞 💘 💝 💟 👑 💍💎 💠 🔷 🔹 🔶 🔸 🪙 🏆 🥇 🥈 🥉 
 
       const showBadge =
